@@ -1,0 +1,13 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class='page-heading'><div><p class='eyebrow'>Your job search</p><h1>Applications</h1><p>Track every opportunity in one place.</p></div><a class='button' href="{{ url_for('add_application') }}">+ Add application</a></div>
+<form class='search' method='get'><label for='live-search'>Search company or title</label><div class='search-row'><input id='live-search' name='q' value="{{ query }}" placeholder='Search applications'><button type='submit'>Search</button><a href="{{ url_for('index') }}">Clear</a></div></form>
+<div class='card-list'>
+{% for item in applications %}
+<article class='application-card panel' data-search="{{ (item.company ~ ' ' ~ item.job_title)|lower }}">
+<div><span class='badge'>{{ item.status }}</span><h2>{{ item.job_title }}</h2><p class='company'>{{ item.company }}</p><p class='muted'>Applied {{ item.applied_date }}</p>{% if item.notes %}<p>{{ item.notes }}</p>{% endif %}</div>
+<div class='actions'><a class='button secondary' href="{{ url_for('edit_application', application_id=item.id) }}">Edit</a><form method='post' data-confirm='Delete this application?' action="{{ url_for('delete_application', application_id=item.id) }}"><input type='hidden' name='csrf_token' value="{{ session.csrf_token }}"><button class='danger' type='submit'>Delete</button></form></div>
+</article>
+{% else %}<div class='empty panel'>No applications found. Add one or try a different search.</div>{% endfor %}
+</div>
+{% endblock %}

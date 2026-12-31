@@ -1,0 +1,6 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class='page-heading'><div><p class='eyebrow'>Your progress</p><h1>Statistics</h1><p>Current counts and recent status changes.</p></div></div>
+<div class='stats'>{% for status in statuses %}<div class='panel stat'><span>{{ status }}</span><strong>{{ totals.get(status, 0) }}</strong></div>{% endfor %}</div>
+<section class='panel'><h2>Recent status history</h2><div class='history'>{% for change in history %}<div class='history-row'><div><strong>{{ change.company }}</strong> - {{ change.job_title }}</div><span>{{ change.old_status or 'Created' }} to {{ change.new_status }} <small>{{ change.updated_at }}</small></span></div>{% else %}<p class='muted'>No updates yet.</p>{% endfor %}</div></section>
+{% endblock %}

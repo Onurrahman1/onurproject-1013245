@@ -1,0 +1,10 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class='page-heading'><div><p class='eyebrow'>Overview</p><h1>Status board</h1><p>Applications grouped by their current status.</p></div><a class='button' href="{{ url_for('add_application') }}">+ Add application</a></div>
+<div class='board'>
+{% for status in statuses %}
+<section class='column'><h2>{{ status }} <span>{{ groups[status]|length }}</span></h2>
+{% for item in groups[status] %}<a class='board-card' href="{{ url_for('edit_application', application_id=item.id) }}"><strong>{{ item.company }}</strong><span>{{ item.job_title }}</span><small>{{ item.applied_date }}</small></a>{% else %}<p class='muted'>No applications</p>{% endfor %}
+</section>
+{% endfor %}</div>
+{% endblock %}

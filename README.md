@@ -19,7 +19,7 @@ Open http://127.0.0.1:5000 in a browser. On macOS or Linux, activate with source
 - helpers.py: login protection, validation, linear search and insertion sort by most recent date.
 - schema.sql: users, applications and status_updates. Foreign keys connect users to applications and applications to their status history; deleting an application removes its history.
 - templates/: Jinja pages. static/: CSS and JavaScript for responsive layout, live filtering and delete confirmation.
-- tests.py: automated tests using an isolated temporary database.
+- tests.py: integration tests using an isolated temporary database; test_validation.py and test_search.py: helper edge cases.
 
 Queries use parameters for user input. Statistics uses GROUP BY for counts and a JOIN for history. Passwords are hashed using Werkzeug. Records are scoped to the logged-in user. The dashboard server search scans company and title; the browser also filters already displayed cards as you type.
 
@@ -27,6 +27,6 @@ Queries use parameters for user input. Statistics uses GROUP BY for counts and a
 
 After installing dependencies, run:
 
-    python -m unittest tests -v
+    python -m unittest discover -v
 
 For a manual check: register and log in; add applications with different dates and statuses; search by company and title; edit a status; verify the board and statistics; delete an application; log out and check that protected pages redirect. Try invalid fields and a second account to check isolation. This is a local development app, not a production deployment.

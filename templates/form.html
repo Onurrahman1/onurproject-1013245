@@ -1,0 +1,14 @@
+{% extends 'layout.html' %}
+{% block title %}Application - Job Tracker{% endblock %}
+{% block content %}
+<section class='panel form-panel'><h1>{% if editing %}Edit application{% else %}Add application{% endif %}</h1>
+<form method='post' class='stack'>
+<input type='hidden' name='csrf_token' value="{{ session.csrf_token }}">
+<label>Company<input name='company' maxlength='100' required value="{{ item.company|default('') }}"></label>
+<label>Job title<input name='job_title' maxlength='100' required value="{{ item.job_title|default('') }}"></label>
+<label>Date applied<input type='date' name='applied_date' required value="{{ item.applied_date|default('') }}"></label>
+<label>Status<select name='status' required>{% for status in statuses %}<option value="{{ status }}" {% if item.status|default('Applied') == status %}selected{% endif %}>{{ status }}</option>{% endfor %}</select></label>
+<label>Notes<textarea name='notes' maxlength='2000' rows='5'>{{ item.notes|default('') }}</textarea></label>
+<div class='actions'><button type='submit'>Save application</button><a class='button secondary' href="{{ url_for('index') }}">Cancel</a></div>
+</form></section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'layout.html' %}
+{% block title %}Register - Job Tracker{% endblock %}
+{% block content %}
+<section class='auth panel'><h1>Create an account</h1><p>Keep your job search in one place.</p>
+<form method='post' class='stack'>
+<input type='hidden' name='csrf_token' value="{{ session.csrf_token }}">
+<label>Username<input name='username' maxlength='50' required autocomplete='username' value="{{ request.form.get('username', '') }}"></label>
+<label>Password<input type='password' name='password' minlength='8' maxlength='128' required autocomplete='new-password'></label>
+<label>Confirm password<input type='password' name='confirm' minlength='8' maxlength='128' required autocomplete='new-password'></label>
+<button type='submit'>Register</button></form>
+<p>Already registered? <a href="{{ url_for('login') }}">Log in</a></p></section>
+{% endblock %}

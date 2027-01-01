@@ -30,3 +30,8 @@ After installing dependencies, run:
     python -m unittest discover -v
 
 For a manual check: register and log in; add applications with different dates and statuses; search by company and title; edit a status; verify the board and statistics; delete an application; log out and check that protected pages redirect. Try invalid fields and a second account to check isolation. This is a local development app, not a production deployment.
+
+## Demonstration Video
+
+[Watch the project demonstration] (https://youtu.be/mBRoHbrQc5A)
+
